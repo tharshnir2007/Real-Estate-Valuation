@@ -1,0 +1,460 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TJ GROUNDS | Smart Property Valuation</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background: #050b18;
+            color: white;
+            overflow-x: hidden;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background:
+                radial-gradient(circle at 15% 20%, #12345b55, transparent 35%),
+                radial-gradient(circle at 85% 75%, #006b8750, transparent 35%);
+            z-index: -1;
+            animation: backgroundGlow 8s infinite alternate;
+        }
+
+        @keyframes backgroundGlow {
+            from { opacity: 0.5; }
+            to { opacity: 1; }
+        }
+
+        header {
+            padding: 25px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #ffffff18;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 30px;
+            font-weight: bold;
+            letter-spacing: 3px;
+            color: #e8c77b;
+        }
+
+        .tagline {
+            color: #9db5cb;
+            font-size: 12px;
+            letter-spacing: 2px;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 65px 20px 40px;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(35px, 5vw, 58px);
+            color: #f0d28b;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            color: #b5c6d8;
+            font-size: 15px;
+            line-height: 1.8;
+        }
+
+        .section-title {
+            text-align: center;
+            margin: 35px 0 25px;
+            font-family: 'Playfair Display', serif;
+            font-size: 30px;
+            color: #f0d28b;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 22px;
+            padding: 0 7%;
+        }
+
+        .room-card {
+            position: relative;
+            height: 230px;
+            border-radius: 15px;
+            overflow: hidden;
+            border: 1px solid #00d9ff88;
+            box-shadow: 0 0 12px #00d9ff30;
+            cursor: pointer;
+            transition: 0.4s;
+            animation: borderGlow 3s infinite alternate;
+        }
+
+        @keyframes borderGlow {
+            from { box-shadow: 0 0 8px #00d9ff40; }
+            to { box-shadow: 0 0 22px #00d9ffbb; }
+        }
+
+        .room-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .room-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s;
+        }
+
+        .room-card:hover img {
+            transform: scale(1.12);
+        }
+
+        .room-name {
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            padding: 18px;
+            text-align: center;
+            font-weight: 700;
+            font-size: 17px;
+            background: linear-gradient(transparent, #000d);
+            color: white;
+        }
+
+        .click-note {
+            text-align: center;
+            color: #91a9c1;
+            font-size: 12px;
+            margin-top: 15px;
+        }
+
+        /* IMAGE POPUP */
+
+        .image-modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 1000;
+            background: #000e;
+            justify-content: center;
+            align-items: center;
+            padding: 25px;
+        }
+
+        .image-modal.show {
+            display: flex;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            position: relative;
+            max-width: 900px;
+            width: 100%;
+            border: 2px solid #00d9ff;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 0 30px #00d9ff88;
+        }
+
+        .modal-content img {
+            display: block;
+            width: 100%;
+            max-height: 80vh;
+            object-fit: contain;
+            background: #050b18;
+        }
+
+        .close-btn {
+            position: absolute;
+            top: 12px;
+            right: 15px;
+            z-index: 2;
+            background: #071525dd;
+            color: white;
+            border: 1px solid #00d9ff;
+            border-radius: 50%;
+            width: 38px;
+            height: 38px;
+            font-size: 25px;
+            cursor: pointer;
+        }
+
+        /* VALUATION FORM */
+
+        .form-section {
+            max-width: 850px;
+            margin: 65px auto;
+            padding: 35px;
+            border: 1px solid #00d9ff88;
+            border-radius: 20px;
+            background: #0b1729dd;
+            box-shadow: 0 0 25px #00d9ff20;
+            animation: borderGlow 3s infinite alternate;
+        }
+
+        .form-section h2 {
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            color: #f0d28b;
+            font-size: 30px;
+            margin-bottom: 12px;
+        }
+
+        .form-section > p {
+            text-align: center;
+            color: #9db5cb;
+            font-size: 13px;
+            margin-bottom: 30px;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 22px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 9px;
+            color: #d8e8f5;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 14px;
+            border: 1px solid #34536b;
+            border-radius: 9px;
+            background: #071322;
+            color: white;
+            outline: none;
+            font-family: inherit;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: #00d9ff;
+            box-shadow: 0 0 12px #00d9ff55;
+        }
+
+        .submit-btn {
+            width: 100%;
+            margin-top: 28px;
+            padding: 16px;
+            border: none;
+            border-radius: 9px;
+            background: linear-gradient(90deg, #00bcd4, #087cba);
+            color: white;
+            font-size: 15px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 22px #00d9ff88;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            border-top: 1px solid #ffffff18;
+            color: #8299ad;
+            font-size: 12px;
+        }
+
+        @media (max-width: 800px) {
+            .gallery {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 500px) {
+            header {
+                flex-direction: column;
+                gap: 8px;
+            }
+
+            .gallery {
+                grid-template-columns: 1fr;
+            }
+
+            .form-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-section {
+                margin: 40px 15px;
+                padding: 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">TJ GROUNDS</div>
+    <div class="tagline">SMART REAL ESTATE VALUATION</div>
+</header>
+
+<section class="hero">
+    <h1>Discover Your Dream Property</h1>
+    <p>
+        Explore beautiful interiors and discover the estimated value
+        of your property with intelligent machine learning.
+    </p>
+</section>
+
+<h2 class="section-title">Explore Our Spaces</h2>
+
+<section class="gallery">
+
+    <div class="room-card" onclick="openImage(this)">
+        <img src="https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?w=900" alt="Bedroom">
+        <div class="room-name">BEDROOM</div>
+    </div>
+
+    <div class="room-card" onclick="openImage(this)">
+        <img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?w=900" alt="Kitchen">
+        <div class="room-name">KITCHEN</div>
+    </div>
+
+    <div class="room-card" onclick="openImage(this)">
+        <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?w=900" alt="Living Room">
+        <div class="room-name">LIVING ROOM</div>
+    </div>
+
+    <div class="room-card" onclick="openImage(this)">
+        <img src="https://images.unsplash.com/photo-1620626011761-996317b8d101?w=900" alt="Bathroom">
+        <div class="room-name">BATHROOM</div>
+    </div>
+
+</section>
+
+<p class="click-note">Click any image to view it in a larger size</p>
+
+<!-- IMAGE POPUP -->
+
+<div class="image-modal" id="imageModal" onclick="closeImage(event)">
+    <div class="modal-content">
+        <button class="close-btn" onclick="closeImage(event)">×</button>
+        <img id="largeImage" src="" alt="Room preview">
+    </div>
+</div>
+
+<!-- VALUATION FORM -->
+
+<section class="form-section" id="valuation">
+
+    <h2>Property Valuation</h2>
+    <p>Enter your property details to estimate its market value.</p>
+
+    <form action="/predict" method="POST">
+
+        <div class="form-grid">
+
+            <div class="form-group">
+                <label>Property Location</label>
+                <select name="area" required>
+                    <option value="">Select Location</option>
+                    <option value="Karapakkam">Karapakkam</option>
+                    <option value="Anna Nagar">Anna Nagar</option>
+                    <option value="Adyar">Adyar</option>
+                    <option value="Velachery">Velachery</option>
+                    <option value="Chrompet">Chrompet</option>
+                    <option value="KK Nagar">KK Nagar</option>
+                    <option value="T Nagar">T Nagar</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label>Area (Square Feet)</label>
+                <input type="number" name="area_sqft" min="1" placeholder="Example: 1200" required>
+            </div>
+
+            <div class="form-group">
+                <label>Number of Bedrooms</label>
+                <input type="number" name="bedrooms" min="1" placeholder="Example: 3" required>
+            </div>
+
+            <div class="form-group">
+                <label>Number of Bathrooms</label>
+                <input type="number" name="bathrooms" min="1" placeholder="Example: 2" required>
+            </div>
+
+            <div class="form-group">
+                <label>Total Number of Rooms</label>
+                <input type="number" name="rooms" min="1" placeholder="Example: 5" required>
+            </div>
+
+        </div>
+
+        <button type="submit" class="submit-btn">
+            ESTIMATE PROPERTY VALUE →
+        </button>
+
+    </form>
+
+</section>
+
+<footer>
+    © 2026 TJ GROUNDS | Intelligent Real Estate Valuation
+</footer>
+
+<script>
+
+    function openImage(card) {
+        const image = card.querySelector("img");
+
+        document.getElementById("largeImage").src = image.src;
+        document.getElementById("imageModal").classList.add("show");
+    }
+
+    function closeImage(event) {
+        if (
+            event.target.id === "imageModal" ||
+            event.target.classList.contains("close-btn")
+        ) {
+            document.getElementById("imageModal").classList.remove("show");
+            document.getElementById("largeImage").src = "";
+        }
+    }
+
+    document.addEventListener("keydown", function(event) {
+        if (event.key === "Escape") {
+            document.getElementById("imageModal").classList.remove("show");
+            document.getElementById("largeImage").src = "";
+        }
+    });
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,244 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>TJ GROUNDS | Valuation Result</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+
+    <style>
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            font-family: 'Montserrat', sans-serif;
+            background: #050b18;
+            color: white;
+        }
+
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background:
+                radial-gradient(circle at 15% 20%, #12345b55, transparent 35%),
+                radial-gradient(circle at 85% 75%, #006b8750, transparent 35%);
+            z-index: -1;
+            animation: glow 8s infinite alternate;
+        }
+
+        @keyframes glow {
+            from { opacity: 0.5; }
+            to { opacity: 1; }
+        }
+
+        header {
+            padding: 25px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #ffffff18;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 30px;
+            letter-spacing: 3px;
+            color: #e8c77b;
+            font-weight: bold;
+        }
+
+        .home-link {
+            color: #d8e8f5;
+            text-decoration: none;
+            font-size: 14px;
+            transition: 0.3s;
+        }
+
+        .home-link:hover {
+            color: #00d9ff;
+        }
+
+        .result-wrapper {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 50px 20px;
+        }
+
+        .result-card {
+            width: 100%;
+            max-width: 700px;
+            padding: 55px 35px;
+            text-align: center;
+            border: 1px solid #00d9ff88;
+            border-radius: 22px;
+            background: #0b1729eF;
+            box-shadow: 0 0 30px #00d9ff35;
+            animation: borderGlow 3s infinite alternate;
+        }
+
+        @keyframes borderGlow {
+            from {
+                box-shadow: 0 0 10px #00d9ff40;
+            }
+            to {
+                box-shadow: 0 0 28px #00d9ffbb;
+            }
+        }
+
+        .eyebrow {
+            color: #e8c77b;
+            letter-spacing: 4px;
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .result-card h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(28px, 5vw, 40px);
+            color: #f0d28b;
+            margin-bottom: 18px;
+        }
+
+        .description {
+            color: #aebfd0;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+
+        .price-box {
+            margin: 35px 0;
+            padding: 30px 15px;
+            border: 1px solid #00d9ff70;
+            border-radius: 15px;
+            background: #071322;
+            box-shadow: inset 0 0 20px #00d9ff12;
+        }
+
+        .price-label {
+            color: #91a9c1;
+            font-size: 12px;
+            letter-spacing: 2px;
+            margin-bottom: 15px;
+        }
+
+        .price {
+            color: #e8c77b;
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(32px, 7vw, 52px);
+            font-weight: bold;
+            overflow-wrap: anywhere;
+        }
+
+        .insight {
+            color: #aebfd0;
+            font-size: 13px;
+            line-height: 1.8;
+            margin-bottom: 30px;
+        }
+
+        .home-btn {
+            display: inline-block;
+            padding: 15px 30px;
+            background: linear-gradient(90deg, #00bcd4, #087cba);
+            color: white;
+            text-decoration: none;
+            border-radius: 9px;
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            transition: 0.3s;
+        }
+
+        .home-btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 0 22px #00d9ff88;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            border-top: 1px solid #ffffff18;
+            color: #8299ad;
+            font-size: 12px;
+        }
+
+        @media (max-width: 500px) {
+            header {
+                padding: 20px;
+            }
+
+            .logo {
+                font-size: 23px;
+            }
+
+            .result-card {
+                padding: 40px 20px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">TJ GROUNDS</div>
+    <a href="/" class="home-link">← Back to Home</a>
+</header>
+
+<main class="result-wrapper">
+
+    <section class="result-card">
+
+        <p class="eyebrow">YOUR PROPERTY VALUATION</p>
+
+        <h2>Valuation Successfully Generated</h2>
+
+        <p class="description">
+            Your estimated property value has been calculated
+            using our Machine Learning prediction model.
+        </p>
+
+        <div class="price-box">
+
+            <p class="price-label">ESTIMATED PROPERTY VALUE</p>
+
+            <h1 class="price">
+                ₹ {{ "{:,.0f}".format(prediction|float) }}
+            </h1>
+
+        </div>
+
+        <p class="insight">
+            Smart insights. Intelligent predictions.
+            Better property decisions.
+        </p>
+
+        <a href="/" class="home-btn">
+            ← EXPLORE MORE PROPERTIES
+        </a>
+
+    </section>
+
+</main>
+
+<footer>
+    © 2026 TJ GROUNDS | Intelligent Real Estate Valuation
+</footer>
+
+</body>
+</html>
