@@ -8,7 +8,7 @@ app = Flask(__name__)
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
-DATA_PATH = os.path.join(BASE_DIR, "dataset", "estate.csv")
+DATA_PATH = os.path.join(BASE_DIR,  "estate.csv")
 MODEL_PATH = os.path.join(BASE_DIR, "model", "house_price_model.pkl")
 
 # Load dataset and trained model
