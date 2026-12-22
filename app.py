@@ -9,11 +9,15 @@ app = Flask(__name__)
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 
 DATA_PATH = os.path.join(BASE_DIR,  "estate.csv")
-MODEL_PATH = os.path.join(BASE_DIR, "model", "house_price_model.pkl")
+MODEL_PATH = os.path.join(BASE_DIR,  "house_price_model.pkl.gz")
 
 # Load dataset and trained model
 df = pd.read_csv(DATA_PATH)
-model = joblib.load(MODEL_PATH)
+
+import gzip
+
+with gzip.open(MODEL_PATH, "rb") as f:
+    model = joblib.load(f)
 
 # Remove target and unnecessary columns
 X = df.drop(
